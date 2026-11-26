@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --forest: #17332f;
+  --forest-light: #28534a;
+  --mint: #e8f1eb;
+  --paper: #f5f6f1;
+  --white: #fffefa;
+  --ink: #263a35;
+  --muted: #77847d;
+  --line: #e3e9e1;
+  --orange: #d98255;
+  --red: #b94e43;
+  --shadow: 0 18px 48px rgba(25, 52, 43, .09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 22px 42px;
+  max-width: 100%;
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(183, 215, 200, .28), transparent 28%),
+    var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+nav button {
+  width: auto;
+  min-width: 112px;
+  margin: 0;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #62736a;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+nav button:hover {
+  background: var(--mint);
+  color: var(--forest);
+  transform: translateY(-1px);
+}
+
+h1 {
+  max-width: 760px;
+  margin: 58px auto 28px;
+  color: var(--forest);
+  font: 700 clamp(34px, 5vw, 48px)/1.12 'Playfair Display', Georgia, serif;
+  letter-spacing: -.7px;
+}
+
+h1::before {
+  content: "ESTANTE  /  BIBLIOTECA DIGITAL";
+  display: block;
+  margin-bottom: 13px;
+  color: #8b9b90;
+  font: 700 10px/1.4 'DM Sans', Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+form, body > table, body > #atualizar, body > p {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+form {
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #4e6258;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+label:first-child { margin-top: 0; }
+
+input {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 0;
+  padding: 0 15px;
+  border: 1px solid #dfe6dd;
+  border-radius: 11px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  transition: border .2s, box-shadow .2s;
+}
+
+input:focus {
+  border-color: #78a18a;
+  box-shadow: 0 0 0 4px rgba(120, 161, 138, .14);
+}
+
+input:disabled {
+  background: #f1f3ef;
+  color: #929b94;
+  cursor: not-allowed;
+}
+
+form button, #atualizar {
+  width: auto;
+  min-height: 46px;
+  margin-top: 24px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 7px 17px rgba(23, 51, 47, .14);
+  transition: .2s ease;
+}
+
+form button:hover, #atualizar:hover {
+  background: var(--forest-light);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+  transform: none !important;
+}
+
+#mensagem {
+  min-height: 20px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+table {
+  width: min(100%, 960px);
+  margin: 22px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+th, td {
+  padding: 16px 18px;
+  border-bottom: 1px solid #edf0e9;
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #edf3ed;
+  color: #6c7d72;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafcf8; }
+
+#atualizar {
+  display: block;
+  margin: 0 auto 18px;
+  background: var(--orange);
+  box-shadow: 0 7px 17px rgba(217, 130, 85, .16);
+}
+#atualizar:hover { background: #c87349; }
+
+@media (max-width: 600px) {
+  body { padding: 0 15px 30px; }
+  nav { gap: 5px; padding: 15px 0; }
+  nav button { min-width: 0; padding: 10px 12px; font-size: 11px; }
+  h1 { margin: 38px auto 22px; }
+  form { padding: 24px 20px; }
+  form button, #atualizar { width: 100%; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}

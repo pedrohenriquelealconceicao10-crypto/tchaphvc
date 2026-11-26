@@ -1,0 +1,22 @@
+:root {
+  color-scheme: light;
+
+  --forest: #172b2a;
+  --forest-2: #24413d;
+  --mint: #b7d7c8;
+  --mint-soft: #eaf2ed;
+
+  --paper: #f6f5f0;
+  --white: #fffefa;
+
+  --ink: #243431;
+  --muted: #78827c;
+  --line: #e6e7df;
+
+  --orange: #d98255;
+  --red: #b94e43;
+  --red-soft: #f8ece8;
+
+  --shadow: 0 18px 55px rgba(29, 48, 42, .08);
+  --radius: 22px;
+}

@@ -1,0 +1,98 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livros cadastrados</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+    th { background: #f2f2f2; }
+    button { padding: 10px 16px; margin-bottom: 16px; cursor: pointer; }
+  </style>
+    <link rel="stylesheet" href="visual.css">
+</head>
+<body>
+    <nav>
+        <button type="button" onclick="window.location.href='index.html'">Cadastrar</button>
+        <button type="button" onclick="window.location.href='ver.html'">Consultar</button>
+        <button type="button" onclick="window.location.href='edit.html'">Editar</button>
+        <button type="button" onclick="window.location.href='delet.html'">Excluir</button>
+    </nav>
+
+  <h1>Livros cadastrados</h1>
+  <button id="atualizar" type="button">Atualizar lista</button>
+  <p id="mensagem"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nome do livro</th>
+        <th>Autor</th>
+        <th>Gênero</th>
+      </tr>
+    </thead>
+    <tbody id="listaLivros"></tbody>
+  </table>
+
+  <script>
+    const URL_PROJETO = "https://ukkqcjeudkzvwprjhbec.supabase.co";
+    const CHAVE_PUBLICA = "sb_publishable_0VTNoaGYighc0wfRdNILSg_SP1abcs_";
+
+    const lista = document.getElementById("listaLivros");
+    const mensagem = document.getElementById("mensagem");
+
+    async function carregarLivros() {
+      lista.replaceChildren();
+      mensagem.textContent = "Carregando...";
+
+      try {
+        const resposta = await fetch(
+          `${URL_PROJETO}/rest/v1/livros?select=nome,autor,genero&order=nome.asc`,
+          {
+            headers: {
+              apikey: CHAVE_PUBLICA
+            }
+          }
+        );
+
+        if (!resposta.ok) {
+          throw new Error(await resposta.text());
+        }
+
+        const livros = await resposta.json();
+
+        if (livros.length === 0) {
+          mensagem.textContent = "Nenhum livro cadastrado.";
+          return;
+        }
+
+        for (const livro of livros) {
+          const linha = document.createElement("tr");
+
+          for (const valor of [
+            livro.nome,
+            livro.autor,
+            livro.genero || "Não informado"
+          ]) {
+            const celula = document.createElement("td");
+            celula.textContent = valor;
+            linha.appendChild(celula);
+          }
+
+          lista.appendChild(linha);
+        }
+
+        mensagem.textContent = `${livros.length} livro(s) encontrado(s).`;
+      } catch (erro) {
+        mensagem.textContent = `Erro ao carregar os livros: ${erro.message}`;
+      }
+    }
+
+    document.getElementById("atualizar").addEventListener("click", carregarLivros);
+    carregarLivros();
+  </script>
+</body>
+</html>

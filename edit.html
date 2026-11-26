@@ -1,0 +1,150 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar livro</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            font: inherit;
+        }
+
+        button {
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+    <link rel="stylesheet" href="visual.css">
+</head>
+
+<body>
+    <nav>
+        <button type="button" onclick="window.location.href='index.html'">Cadastrar</button>
+        <button type="button" onclick="window.location.href='ver.html'">Consultar</button>
+        <button type="button" onclick="window.location.href='edit.html'">Editar</button>
+        <button type="button" onclick="window.location.href='delet.html'">Excluir</button>
+    </nav>
+
+    <h1>Editar livro</h1>
+
+    <form id="formLivro">
+
+        <label for="id">ID do livro</label>
+        <input type="number" id="id" required min="1">
+
+        <label for="nome">Nome do livro</label>
+        <input id="nome" name="nome" required maxlength="200">
+
+        <label for="autor">Autor</label>
+        <input id="autor" name="autor" required maxlength="200">
+
+        <label for="genero">Gênero</label>
+        <input id="genero" name="genero" maxlength="100">
+
+        <button type="submit">Salvar alterações</button>
+
+    </form>
+
+    <p id="mensagem" role="status"></p>
+
+    <script>
+
+        const SUPABASE_URL =
+        "https://ukkqcjeudkzvwprjhbec.supabase.co";
+
+        const SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_0VTNoaGYighc0wfRdNILSg_SP1abcs_";
+
+        const form = document.getElementById("formLivro");
+
+        const mensagem = document.getElementById("mensagem");
+
+        form.addEventListener("submit", async (evento) => {
+
+            evento.preventDefault();
+
+            mensagem.textContent = "Editando livro...";
+
+            const id = document.getElementById("id").value;
+
+            const livro = {
+                nome: document.getElementById("nome").value.trim(),
+                autor: document.getElementById("autor").value.trim(),
+                genero: document.getElementById("genero").value.trim() || null
+            };
+
+            try {
+
+                const resposta = await fetch(
+                    `${SUPABASE_URL}/rest/v1/livros?id=eq.${id}`,
+                    {
+                        method: "PATCH",
+
+                        headers: {
+                            "apikey": SUPABASE_PUBLISHABLE_KEY,
+                            "Content-Type": "application/json",
+                            "Prefer": "return=representation"
+                        },
+
+                        body: JSON.stringify(livro)
+                    }
+                );
+
+                if (!resposta.ok) {
+
+                    const detalhe = await resposta.text();
+
+                    throw new Error(
+                        detalhe || `Erro HTTP ${resposta.status}`
+                    );
+
+                }
+
+                const dados = await resposta.json();
+
+                if (dados.length === 0) {
+
+                    mensagem.textContent =
+                    "Nenhum livro encontrado com esse ID.";
+
+                } else {
+
+                    mensagem.textContent =
+                    "Livro editado com sucesso!";
+
+                    form.reset();
+
+                }
+
+            } catch (erro) {
+
+                mensagem.textContent =
+                `Erro ao editar: ${erro.message}`;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
